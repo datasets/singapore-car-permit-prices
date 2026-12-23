@@ -1,7 +1,7 @@
 {
   "name": "singapore-car-permit-prices",
   "title": "Singapore COE Prices and Bidding Results since 2010",
-  "description": "The ten-year permit needed to own a small car in Singapore cost over S$120,000 on average in 2026, four times its 2019 price. Results of every permit auction since 2010: permits on offer, bids, winners and price for cars, goods vehicles and motorcycles.",
+  "description": "The ten-year permit needed to own a small car in Singapore has cost over S$120,000 on average in 2026, four times its 2019 price. Results of every permit auction since 2010: permits on offer, bids, winners and price for cars, goods vehicles and motorcycles.",
   "keywords": [
     "COE prices",
     "COE price history",
@@ -89,7 +89,7 @@
           {
             "name": "category_covers",
             "type": "string",
-            "description": "Vehicles the category covered at that auction. The rules for A and B changed in February 2014 and May 2022, and for E in May 2017."
+            "description": "Vehicles the category covered at that auction. Taxis moved from A to E in August 2012. The rules for A and B changed in February 2014 and May 2022, and for E in May 2017."
           },
           {
             "name": "permits_offered",
@@ -460,8 +460,8 @@
     },
     {
       "name": "price-against-permits",
-      "title": "Small-car permits cost four times as much in 2026 as in 2019, though a similar number were on offer",
-      "description": "Each point is a year: permits offered against average price, category A. Auctions were suspended from April to June 2020.",
+      "title": "Small-car permits cost four times as much in 2026 as in 2019, though only slightly fewer were on offer",
+      "description": "Each point is a year; 2026 is its first 23 auctions. Not adjusted for inflation. More electric cars count as small since May 2022. Auctions were suspended from April to June 2020.",
       "resources": [
         "coe-yearly"
       ],

@@ -19,7 +19,7 @@ def covers(cat, month):
     """What the category covered at that auction (LTA's definitions; ISO months compare as text)."""
     if cat == "A":
         if month < "2014-02":
-            return "Cars up to 1600 cc"
+            return "Cars up to 1600 cc, and taxis" if month < "2012-08" else "Cars up to 1600 cc"
         if month < "2022-05":
             return "Cars up to 1600 cc and 97 kW"
         return "Cars up to 1600 cc and 97 kW; electric cars up to 110 kW"
