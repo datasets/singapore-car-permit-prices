@@ -1,0 +1,601 @@
+{
+  "name": "singapore-car-permit-prices",
+  "title": "Singapore COE Prices and Bidding Results since 2010",
+  "description": "The ten-year permit needed to own a small car in Singapore cost over S$120,000 on average in 2026, four times its 2019 price. Results of every permit auction since 2010: permits on offer, bids, winners and price for cars, goods vehicles and motorcycles.",
+  "keywords": [
+    "COE prices",
+    "COE price history",
+    "COE bidding results",
+    "certificate of entitlement singapore",
+    "singapore car permit cost",
+    "COE category A price",
+    "cost of owning a car in singapore",
+    "COE quota premium",
+    "motorcycle COE price",
+    "vehicle quota system"
+  ],
+  "licenses": [
+    {
+      "name": "CC-BY-4.0",
+      "title": "Singapore Open Data Licence version 1.0 (not a Creative Commons licence; CC-BY-4.0 is the closest standard label). Free to use, copy, adapt and share, commercially or not, with credit and a link to the licence, and no suggestion of official endorsement.",
+      "path": "https://data.gov.sg/open-data-licence"
+    }
+  ],
+  "sources": [
+    {
+      "title": "Land Transport Authority, Singapore: COE Bidding Results / Prices, on data.gov.sg",
+      "path": "https://data.gov.sg/datasets/d_69b3380ad7e51aff3a7dcc84eba52b8a/view"
+    }
+  ],
+  "upkeep": {
+    "mode": "living",
+    "refresh": "weekly",
+    "workflow": ".github/workflows/update.yml",
+    "maxLagDays": 35,
+    "gate": {
+      "resources": {
+        "coe-auctions": {
+          "key": [
+            "month",
+            "round",
+            "category"
+          ],
+          "dateField": "month",
+          "maxKeyLoss": 0,
+          "minRows": 2005
+        },
+        "coe-yearly": {
+          "key": [
+            "year",
+            "category"
+          ],
+          "dateField": "year",
+          "maxKeyLoss": 0,
+          "minRows": 85
+        }
+      }
+    }
+  },
+  "status": "monitored",
+  "resources": [
+    {
+      "name": "coe-auctions",
+      "path": "data/coe-auctions.csv",
+      "title": "Every COE auction since 2010, by vehicle category",
+      "mediatype": "text/csv",
+      "encoding": "utf-8",
+      "schema": {
+        "primaryKey": [
+          "month",
+          "round",
+          "category"
+        ],
+        "fields": [
+          {
+            "name": "month",
+            "type": "yearmonth",
+            "description": "Month of the auction (YYYY-MM)."
+          },
+          {
+            "name": "round",
+            "type": "integer",
+            "description": "First (1) or second (2) auction of the month."
+          },
+          {
+            "name": "category",
+            "type": "string",
+            "description": "Permit category: A = smaller cars, B = larger or more powerful cars, C = goods vehicles and buses, D = motorcycles, E = open, for any vehicle (no motorcycles since May 2017)."
+          },
+          {
+            "name": "category_covers",
+            "type": "string",
+            "description": "Vehicles the category covered at that auction. The rules for A and B changed in February 2014 and May 2022, and for E in May 2017."
+          },
+          {
+            "name": "permits_offered",
+            "type": "integer",
+            "description": "Permits on offer (the quota)."
+          },
+          {
+            "name": "bids_received",
+            "type": "integer",
+            "description": "Bids received."
+          },
+          {
+            "name": "bids_successful",
+            "type": "integer",
+            "description": "Bids that won a permit."
+          },
+          {
+            "name": "price_sgd",
+            "type": "integer",
+            "description": "Price every winner paid for one permit, in Singapore dollars of the time (the quota premium)."
+          }
+        ]
+      }
+    },
+    {
+      "name": "coe-yearly",
+      "path": "data/coe-yearly.csv",
+      "title": "COE prices, permits and bids per year, by vehicle category",
+      "mediatype": "text/csv",
+      "encoding": "utf-8",
+      "schema": {
+        "primaryKey": [
+          "year",
+          "category"
+        ],
+        "fields": [
+          {
+            "name": "year",
+            "type": "year",
+            "description": "Year. The latest year covers the auctions held so far."
+          },
+          {
+            "name": "category",
+            "type": "string",
+            "description": "Permit category: A = smaller cars, B = larger or more powerful cars, C = goods vehicles and buses, D = motorcycles, E = open, for any vehicle (no motorcycles since May 2017)."
+          },
+          {
+            "name": "auctions",
+            "type": "integer",
+            "description": "Auctions held in the year (18 in 2020, when bidding was suspended from April to June)."
+          },
+          {
+            "name": "permits_offered",
+            "type": "integer",
+            "description": "Permits on offer (the quota), total for the year."
+          },
+          {
+            "name": "bids_received",
+            "type": "integer",
+            "description": "Bids received, total for the year."
+          },
+          {
+            "name": "bids_successful",
+            "type": "integer",
+            "description": "Bids that won a permit, total for the year."
+          },
+          {
+            "name": "average_price_sgd",
+            "type": "integer",
+            "description": "Average of the year's auction prices, each auction counted once, in Singapore dollars. Calculated by DataHub."
+          },
+          {
+            "name": "lowest_price_sgd",
+            "type": "integer",
+            "description": "Lowest auction price of the year, in Singapore dollars."
+          },
+          {
+            "name": "highest_price_sgd",
+            "type": "integer",
+            "description": "Highest auction price of the year, in Singapore dollars."
+          }
+        ]
+      }
+    }
+  ],
+  "views": [
+    {
+      "name": "price-by-auction",
+      "title": "The small-car permit reached S$139,000 in November 2026, up from under S$24,000 in December 2018",
+      "description": "Price at every auction since 2010 for the two car categories. Dashed lines mark changes to which cars count as small. Not adjusted for inflation.",
+      "resources": [
+        "coe-auctions"
+      ],
+      "specType": "vega-lite",
+      "spec": {
+        "width": "container",
+        "height": 340,
+        "transform": [
+          {
+            "calculate": "(isDate(datum.month) ? time(datum.month) : time(toDate(datum.month))) + (toNumber(datum.round) - 1) * 14 * 86400000",
+            "as": "when"
+          },
+          {
+            "calculate": "toNumber(datum.price_sgd)",
+            "as": "price"
+          },
+          {
+            "filter": "datum.category == 'A' || datum.category == 'B'"
+          },
+          {
+            "calculate": "datum.category == 'A' ? 'Small cars (category A)' : 'Large or powerful cars (category B)'",
+            "as": "kind"
+          },
+          {
+            "calculate": "utcFormat(datum.when, '%Y-%m') + '-' + datum.round",
+            "as": "stamp"
+          },
+          {
+            "calculate": "utcFormat(datum.when, '%B %Y') + ', round ' + datum.round",
+            "as": "label"
+          }
+        ],
+        "encoding": {
+          "x": {
+            "field": "when",
+            "type": "temporal",
+            "scale": {
+              "type": "utc"
+            },
+            "axis": {
+              "title": "Auction date",
+              "format": "%Y",
+              "tickCount": {
+                "interval": "year",
+                "step": 2
+              },
+              "grid": false
+            }
+          },
+          "y": {
+            "field": "price",
+            "type": "quantitative",
+            "axis": {
+              "title": "Permit price (Singapore dollars)",
+              "format": ",.0f"
+            },
+            "scale": {
+              "domain": [
+                0,
+                160000
+              ]
+            }
+          }
+        },
+        "layer": [
+          {
+            "transform": [
+              {
+                "filter": "datum.category == 'A' && datum.stamp == '2014-02-1'"
+              }
+            ],
+            "mark": {
+              "type": "rule",
+              "color": "#8b929d",
+              "strokeDash": [
+                3,
+                3
+              ]
+            },
+            "encoding": {
+              "y": {
+                "value": 0
+              },
+              "y2": {
+                "value": "height"
+              }
+            }
+          },
+          {
+            "transform": [
+              {
+                "filter": "datum.category == 'A' && datum.stamp == '2014-02-1'"
+              }
+            ],
+            "mark": {
+              "type": "text",
+              "align": "right",
+              "dx": -5,
+              "baseline": "top",
+              "fontSize": 11,
+              "color": "#5b6270",
+              "lineHeight": 14
+            },
+            "encoding": {
+              "y": {
+                "value": 2
+              },
+              "text": {
+                "value": [
+                  "Power limit",
+                  "added"
+                ]
+              }
+            }
+          },
+          {
+            "transform": [
+              {
+                "filter": "datum.category == 'A' && datum.stamp == '2022-05-1'"
+              }
+            ],
+            "mark": {
+              "type": "rule",
+              "color": "#8b929d",
+              "strokeDash": [
+                3,
+                3
+              ]
+            },
+            "encoding": {
+              "y": {
+                "value": 0
+              },
+              "y2": {
+                "value": "height"
+              }
+            }
+          },
+          {
+            "transform": [
+              {
+                "filter": "datum.category == 'A' && datum.stamp == '2022-05-1'"
+              }
+            ],
+            "mark": {
+              "type": "text",
+              "align": "right",
+              "dx": -5,
+              "baseline": "top",
+              "fontSize": 11,
+              "color": "#5b6270",
+              "lineHeight": 14
+            },
+            "encoding": {
+              "y": {
+                "value": 2
+              },
+              "text": {
+                "value": [
+                  "Limit raised for",
+                  "electric cars"
+                ]
+              }
+            }
+          },
+          {
+            "mark": {
+              "type": "line",
+              "strokeWidth": 1.8
+            },
+            "encoding": {
+              "color": {
+                "field": "kind",
+                "type": "nominal",
+                "title": null,
+                "scale": {
+                  "domain": [
+                    "Small cars (category A)",
+                    "Large or powerful cars (category B)"
+                  ],
+                  "range": [
+                    "#111827",
+                    "#8b929d"
+                  ]
+                },
+                "legend": {
+                  "orient": "top",
+                  "labelLimit": 320
+                }
+              },
+              "tooltip": [
+                {
+                  "field": "label",
+                  "title": "Auction"
+                },
+                {
+                  "field": "kind",
+                  "title": "Permit"
+                },
+                {
+                  "field": "price",
+                  "title": "Price (S$)",
+                  "format": ",.0f"
+                }
+              ]
+            }
+          },
+          {
+            "transform": [
+              {
+                "filter": "datum.category == 'A' && datum.stamp == '2026-11-1'"
+              }
+            ],
+            "mark": {
+              "type": "point",
+              "filled": true,
+              "size": 55,
+              "color": "#111827",
+              "opacity": 1
+            }
+          },
+          {
+            "transform": [
+              {
+                "filter": "datum.category == 'A' && datum.stamp == '2026-11-1'"
+              }
+            ],
+            "mark": {
+              "type": "text",
+              "fontSize": 12,
+              "color": "#111827",
+              "align": "right",
+              "dx": -9,
+              "dy": -9,
+              "fontWeight": "bold"
+            },
+            "encoding": {
+              "text": {
+                "value": "S$139,001"
+              }
+            }
+          },
+          {
+            "transform": [
+              {
+                "filter": "datum.category == 'A' && datum.stamp == '2018-12-1'"
+              }
+            ],
+            "mark": {
+              "type": "point",
+              "filled": true,
+              "size": 55,
+              "color": "#111827",
+              "opacity": 1
+            }
+          },
+          {
+            "transform": [
+              {
+                "filter": "datum.category == 'A' && datum.stamp == '2018-12-1'"
+              }
+            ],
+            "mark": {
+              "type": "text",
+              "fontSize": 12,
+              "color": "#111827",
+              "dy": 16,
+              "fontWeight": "bold"
+            },
+            "encoding": {
+              "text": {
+                "value": "S$23,568"
+              }
+            }
+          }
+        ]
+      }
+    },
+    {
+      "name": "price-against-permits",
+      "title": "Small-car permits cost four times as much in 2026 as in 2019, though a similar number were on offer",
+      "description": "Each point is a year: permits offered against average price, category A. Auctions were suspended from April to June 2020.",
+      "resources": [
+        "coe-yearly"
+      ],
+      "specType": "vega-lite",
+      "spec": {
+        "width": "container",
+        "height": 360,
+        "transform": [
+          {
+            "calculate": "isDate(datum.year) ? utcyear(datum.year) : toNumber(datum.year)",
+            "as": "yr"
+          },
+          {
+            "calculate": "toNumber(datum.permits_offered)",
+            "as": "permits"
+          },
+          {
+            "calculate": "toNumber(datum.average_price_sgd)",
+            "as": "price"
+          },
+          {
+            "filter": "datum.category == 'A'"
+          },
+          {
+            "calculate": "''+datum.yr",
+            "as": "label"
+          }
+        ],
+        "encoding": {
+          "x": {
+            "field": "permits",
+            "type": "quantitative",
+            "axis": {
+              "title": "Small-car permits offered in the year",
+              "format": ",.0f",
+              "tickCount": 6
+            },
+            "scale": {
+              "domain": [
+                0,
+                55000
+              ]
+            }
+          },
+          "y": {
+            "field": "price",
+            "type": "quantitative",
+            "axis": {
+              "title": "Average price (Singapore dollars)",
+              "format": ",.0f"
+            },
+            "scale": {
+              "domain": [
+                0,
+                140000
+              ]
+            }
+          },
+          "tooltip": [
+            {
+              "field": "label",
+              "title": "Year"
+            },
+            {
+              "field": "permits",
+              "title": "Permits offered",
+              "format": ",.0f"
+            },
+            {
+              "field": "price",
+              "title": "Average price (S$)",
+              "format": ",.0f"
+            }
+          ]
+        },
+        "layer": [
+          {
+            "mark": {
+              "type": "point",
+              "filled": true,
+              "size": 70,
+              "opacity": 1
+            },
+            "encoding": {
+              "color": {
+                "condition": {
+                  "test": "datum.yr == 2019 || datum.yr == 2026",
+                  "value": "#111827"
+                },
+                "value": "#8b929d"
+              }
+            }
+          },
+          {
+            "transform": [
+              {
+                "filter": "!(datum.yr == 2019 || datum.yr == 2026)"
+              }
+            ],
+            "mark": {
+              "type": "text",
+              "align": "left",
+              "dx": 8,
+              "fontSize": 11,
+              "color": "#5b6270"
+            },
+            "encoding": {
+              "text": {
+                "field": "label"
+              }
+            }
+          },
+          {
+            "transform": [
+              {
+                "filter": "datum.yr == 2019 || datum.yr == 2026"
+              }
+            ],
+            "mark": {
+              "type": "text",
+              "align": "left",
+              "dx": 8,
+              "fontSize": 14,
+              "fontWeight": "bold",
+              "color": "#111827"
+            },
+            "encoding": {
+              "text": {
+                "field": "label"
+              }
+            }
+          }
+        ]
+      }
+    }
+  ]
+}
