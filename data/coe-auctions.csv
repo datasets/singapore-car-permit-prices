@@ -2004,3 +2004,8 @@ month,round,category,category_covers,permits_offered,bids_received,bids_successf
 2026-12,1,C,Goods vehicles and buses,317,486,314,93001
 2026-12,1,D,Motorcycles,510,565,510,10501
 2026-12,1,E,Any vehicle except motorcycles,269,531,265,128889
+2026-12,2,A,Cars up to 1600 cc and 97 kW; electric cars up to 110 kW,1252,1399,1251,115001
+2026-12,2,B,Cars above 1600 cc or 97 kW; electric cars above 110 kW,951,1138,950,90001
+2026-12,2,C,Goods vehicles and buses,312,499,309,91589
+2026-12,2,D,Motorcycles,507,561,413,10801
+2026-12,2,E,Any vehicle except motorcycles,305,524,301,117042
