@@ -1,10 +1,10 @@
-A new car in Singapore needs a permit won at auction, and over the first 23 auctions of 2026 the permit for a small car cost S$122,000 on average. In 2019 it was S$30,000. The permit, a Certificate of Entitlement (COE), lasts ten years. This dataset has the result of every COE auction since January 2010.
+A new car in Singapore needs a permit won at auction, and over the 24 auctions of 2026 the permit for a small car cost S$122,000 on average. In 2019 it was S$30,000. The permit, a Certificate of Entitlement (COE), lasts ten years. This dataset has the result of every COE auction since January 2010.
 
 ## What stands out
 
 - **The small-car permit hit its highest price since 2010 in November 2026.** It reached S$139,001 in the first auction of the month. In December 2018 it was S$23,568.
-- **More permits have not brought the price down.** Singapore offered 15,200 small-car permits in 2023 and 28,500 in the first 23 auctions of 2026, yet the average price rose from S$95,000 to S$122,000. In 2019 slightly more, 32,800, went for a quarter of the 2026 price. (Since May 2022 more electric cars count as small.)
-- **Small-car permits sometimes cost more than large-car ones again.** It happened in 6 of the first 23 auctions of 2026. The last time before that was March 2020.
+- **More permits have not brought the price down.** Singapore offered 15,200 small-car permits in 2023 and 29,800 in 2026, yet the average price rose from S$95,000 to S$122,000. In 2019 slightly more, 32,800, went for a quarter of the 2026 price. (Since May 2022 more electric cars count as small.)
+- **Small-car permits sometimes cost more than large-car ones again.** It happened in 7 of the 24 auctions of 2026. The last time before that was March 2020.
 - **The other records since 2010:** S$150,001 for large cars and S$158,004 for the open permit (both October 2023), S$95,000 for goods vehicles and buses (July 2026) and S$13,189 for motorcycles (November 2022).
 
 ## Data

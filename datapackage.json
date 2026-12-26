@@ -461,7 +461,7 @@
     {
       "name": "price-against-permits",
       "title": "Small-car permits cost four times as much in 2026 as in 2019, though only slightly fewer were on offer",
-      "description": "Each point is a year; 2026 is its first 23 auctions. Not adjusted for inflation. More electric cars count as small since May 2022. Auctions were suspended from April to June 2020.",
+      "description": "Each point is a year. Not adjusted for inflation. More electric cars count as small since May 2022. Auctions were suspended from April to June 2020.",
       "resources": [
         "coe-yearly"
       ],
